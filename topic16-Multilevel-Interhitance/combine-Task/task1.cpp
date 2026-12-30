@@ -7,6 +7,9 @@
 // 1. Person — Base Class
 // - Private: name, age
 // - Function: showPerson()
+
+
+
 // 2. Student — Derived Class
 // - Private: rollNo, semester
 // - Function: showStudent()
@@ -62,12 +65,89 @@
 using namespace std ;
 
 
+class Person{
+    private :
+    string name = "Muhammad Junaid";
+    int age = 22;
 
+    public :
+
+    void showPerson(){
+        cout<<"Name: "<<name<<endl;
+        cout<<"Age: "<<age<<endl;
+
+    }
+};
+
+class Student : public Person{
+    private:
+
+    int rollNo =33;
+    int semester =  3;
+
+    public :
+
+    void  showStudent(){
+
+        showPerson();
+
+        cout<<"Roll No : "<<rollNo<<endl;
+        cout<<"Semester: "<<semester<<endl;
+
+    }
+
+};
+
+
+class GraduateStudent : private Student{
+    private :
+  
+    string researchTopic ="Artificial Intelligence";
+
+    string supervisor= " Dr. Ahmed";
+
+public :
+
+    void showGraduateStudent(){
+
+        showStudent();
+
+        cout<<"Research Topic: "<<researchTopic<<endl;
+        cout<<"Supervisor:"<<supervisor<<endl;
+
+    }
+
+
+};
+
+
+
+class ResearchScholar : protected  GraduateStudent{
+
+    private :
+
+    string universityName = " University of Lahore";
+    int  researchDuration = 2;
+
+
+    public :
+
+    void showResearchScholar(){
+
+        showGraduateStudent();
+
+        cout<<"University Name: "<<universityName<<endl;
+        cout<<"Research Duration: "<<researchDuration<<endl;
+        
+    }
+};
 
 
 int main (){
 
+  ResearchScholar r1;
 
+  r1.showResearchScholar();
 
     return 0 ;
 }
